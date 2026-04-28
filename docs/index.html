@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker · Project Documentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .prose-doc h2 { font-size: 1.875rem; font-weight: 700; margin-top: 3rem; margin-bottom: 1rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+    .prose-doc h3 { font-size: 1.375rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; color: #1e293b; }
+    .prose-doc h4 { font-size: 1.1rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #334155; }
+    .prose-doc p { margin: 0.75rem 0; line-height: 1.7; color: #334155; }
+    .prose-doc ul { list-style: disc; padding-left: 1.5rem; margin: 0.75rem 0; }
+    .prose-doc ul li { margin: 0.35rem 0; line-height: 1.6; color: #334155; }
+    .prose-doc ol { list-style: decimal; padding-left: 1.5rem; margin: 0.75rem 0; }
+    .prose-doc ol li { margin: 0.35rem 0; line-height: 1.6; color: #334155; }
+    .prose-doc a { color: #2563eb; text-decoration: underline; text-decoration-color: #93c5fd; text-underline-offset: 2px; }
+    .prose-doc a:hover { color: #1d4ed8; }
+    .prose-doc code:not([class*="language-"]) { background: #f1f5f9; color: #be185d; padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.9em; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    .prose-doc pre { margin: 1rem 0 !important; border-radius: 8px !important; }
+    .mermaid { margin: 1.5rem 0; text-align: center; background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    .prose-doc table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    .prose-doc th { background: #f1f5f9; text-align: left; padding: 0.6rem 0.75rem; border-bottom: 2px solid #cbd5e1; font-weight: 600; color: #0f172a; }
+    .prose-doc td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; color: #334155; }
+    .prose-doc td code:not([class*="language-"]) { font-size: 0.85em; }
+    .callout { border-left: 4px solid #2563eb; background: #eff6ff; padding: 0.75rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; color: #1e3a8a; }
+    .callout.warn { border-left-color: #d97706; background: #fffbeb; color: #78350f; }
+    .callout.tip { border-left-color: #059669; background: #ecfdf5; color: #065f46; }
+    .pill { display: inline-block; background: #1e293b; color: #f1f5f9; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; }
+    .pill.green { background: #059669; }
+    .pill.amber { background: #d97706; }
+    .pill.purple { background: #7c3aed; }
+    .pill.blue { background: #2563eb; }
+    .swatch { display: inline-block; width: 1.5rem; height: 1.5rem; border-radius: 4px; vertical-align: middle; margin-right: 0.4rem; border: 1px solid rgba(0,0,0,0.1); }
+    nav.sidebar a.active { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+    nav.sidebar a:hover { background: #f8fafc; }
+  </style>
+</head>
+<body class="bg-slate-50">
+
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <nav class="sidebar hidden lg:block w-64 bg-white border-r border-slate-200 sticky top-0 h-screen overflow-y-auto p-6 text-sm">
+    <a href="#top" class="block font-bold text-slate-900 text-base mb-1">💸 Expense Tracker</a>
+    <p class="text-slate-500 text-xs mb-6">Project Documentation</p>
+
+    <div class="space-y-0.5">
+      <a href="#overview" class="block px-3 py-1.5 rounded-md text-slate-700">Overview</a>
+      <a href="#tech-stack" class="block px-3 py-1.5 rounded-md text-slate-700">Tech Stack &amp; Why</a>
+      <a href="#hld" class="block px-3 py-1.5 rounded-md text-slate-700">High-Level Design</a>
+      <a href="#data-model" class="block px-3 py-1.5 rounded-md text-slate-700">Data Model</a>
+      <a href="#lld" class="block px-3 py-1.5 rounded-md text-slate-700">Low-Level Design</a>
+      <a href="#how-they-connect" class="block px-3 py-1.5 rounded-md text-slate-700">BE ↔ FE Flow</a>
+      <a href="#api" class="block px-3 py-1.5 rounded-md text-slate-700">API Reference</a>
+      <a href="#design-system" class="block px-3 py-1.5 rounded-md text-slate-700">Design System</a>
+      <a href="#run" class="block px-3 py-1.5 rounded-md text-slate-700">How to Run</a>
+      <a href="#login" class="block px-3 py-1.5 rounded-md text-slate-700">Login &amp; Demo</a>
+      <a href="#testing" class="block px-3 py-1.5 rounded-md text-slate-700">Testing</a>
+      <a href="#deploy" class="block px-3 py-1.5 rounded-md text-slate-700">Deployment</a>
+      <a href="#troubleshooting" class="block px-3 py-1.5 rounded-md text-slate-700">Troubleshooting</a>
+      <a href="#roadmap" class="block px-3 py-1.5 rounded-md text-slate-700">Roadmap</a>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main id="top" class="flex-1 p-6 lg:p-12 max-w-5xl mx-auto">
+
+    <!-- Hero -->
+    <header class="mb-10">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="pill blue">v0.0.1</span>
+        <span class="pill green">Spring Boot 3.5</span>
+        <span class="pill purple">React 18 + TS</span>
+        <span class="pill amber">JWT</span>
+      </div>
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Expense Tracker</h1>
+      <p class="text-lg text-slate-600">A full-stack personal finance app with a Spring Boot REST backend and a React + TypeScript SPA. Per-user categories and expenses, monthly summary chart, JWT auth with BCrypt-hashed passwords.</p>
+    </header>
+
+    <article class="prose-doc">
+
+      <!-- ========== OVERVIEW ========== -->
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>
+          The app lets a user track day-to-day spending. After signing up they create their own categories
+          (Food, Transport, Bills, etc.) and log individual expenses against those categories. The dashboard
+          shows total spend for the selected month plus a doughnut chart broken down by category.
+        </p>
+
+        <h3>What's in scope</h3>
+        <ul>
+          <li>JWT-based register/login with BCrypt password hashing</li>
+          <li>Per-user categories (color-coded) and expenses (amount, date, description, category)</li>
+          <li>Date- and category-range filtering on the expenses list</li>
+          <li>Monthly summary endpoint with per-category aggregation</li>
+          <li>Auto-seeded <code>demo</code> user on first boot for instant exploration</li>
+        </ul>
+
+        <h3>What's intentionally out of scope (v0)</h3>
+        <ul>
+          <li>Refresh tokens, password reset, email verification</li>
+          <li>CSRF (the API is stateless JWT, the SPA stores the token in localStorage)</li>
+          <li>Postgres / production-grade DB (H2 file is the dev default; swap-friendly)</li>
+          <li>Docker / CI / observability stack</li>
+        </ul>
+      </section>
+
+      <!-- ========== TECH STACK ========== -->
+      <section id="tech-stack">
+        <h2>Tech Stack &amp; Why</h2>
+
+        <h3>Backend</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Choice</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Java 17</strong></td><td>LTS, records + pattern matching keep DTOs concise. Boot 3.5 requires JDK 17+.</td></tr>
+              <tr><td><strong>Spring Boot 3.5</strong></td><td>Batteries-included: web, security, JPA, validation, devtools — all auto-configured. Production-tier ecosystem with minimal ceremony.</td></tr>
+              <tr><td><strong>Spring Data JPA + Hibernate</strong></td><td>Repository interfaces remove boilerplate; <code>@Query</code> handles the only complex aggregation we need.</td></tr>
+              <tr><td><strong>H2 (file-based)</strong></td><td>Zero-setup persistent DB for dev. Same SQL dialect as Postgres for most queries — swap to Postgres later by changing <code>spring.datasource.url</code> + driver.</td></tr>
+              <tr><td><strong>Spring Security + JJWT 0.12</strong></td><td>Stateless JWT model fits an SPA. JJWT is the de facto Java JWT library; 0.12 has the cleaner fluent builder API.</td></tr>
+              <tr><td><strong>BCrypt</strong></td><td>Password hashing standard with built-in salt + adaptive cost factor.</td></tr>
+              <tr><td><strong>Lombok</strong></td><td>Removes getter/setter/builder boilerplate from JPA entities. Annotation processor only — no runtime impact.</td></tr>
+              <tr><td><strong>Maven (wrapper)</strong></td><td>Self-bootstrapping — no global Maven needed. Easier onboarding than Gradle for Java newcomers.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Frontend</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Choice</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Vite + React 18 + TypeScript</strong></td><td>Fast dev server with HMR, first-class TS support, zero-config bundling.</td></tr>
+              <tr><td><strong>React Router 6</strong></td><td>Standard for client-side routing; <code>&lt;Outlet&gt;</code>-based protected routes are clean.</td></tr>
+              <tr><td><strong>Plain <code>fetch</code> + small wrapper</strong></td><td>No need for axios. Single <code>api()</code> helper attaches the JWT and parses errors uniformly.</td></tr>
+              <tr><td><strong>Context API for auth state</strong></td><td>App is small enough that Redux/Zustand are overkill.</td></tr>
+              <tr><td><strong>Bootstrap 5 (CSS only)</strong></td><td>Drop-in styling without learning a new component library; matches what a Java dev coming to React expects.</td></tr>
+              <tr><td><strong>Chart.js + react-chartjs-2</strong></td><td>Mature charting; the doughnut is a 5-line component.</td></tr>
+              <tr><td><strong>concurrently</strong></td><td>One command (<code>npm run dev</code>) boots BE + FE with prefixed logs and signal-propagating shutdown.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Why <em>not</em> &lt;X&gt;</h3>
+        <ul>
+          <li><strong>Why not Thymeleaf / server-rendered Java?</strong> Originally planned, but the app benefits from SPA-style instant interactions (filter changes, charts) and the user is a JS/TS dev. Decoupled FE also makes the API the source of truth.</li>
+          <li><strong>Why not Spring Session / cookie auth?</strong> JWT keeps the BE stateless and is friendlier to multi-instance deploys. The cookie is set as a fallback but the SPA uses <code>Authorization: Bearer</code>.</li>
+          <li><strong>Why not Tailwind?</strong> Bootstrap was faster to ship a polished look without component composition decisions; nothing prevents a later Tailwind migration.</li>
+        </ul>
+      </section>
+
+      <!-- ========== HLD ========== -->
+      <section id="hld">
+        <h2>High-Level Design</h2>
+        <p>Two processes during development: the React dev server (Vite) and the Spring Boot REST API. The browser loads the SPA from Vite and makes cross-origin XHRs directly to the backend; CORS is enabled for the Vite origin.</p>
+
+        <div class="mermaid">
+graph LR
+  classDef ext fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+  classDef fe fill:#dcfce7,stroke:#166534,color:#14532d
+  classDef be fill:#fef3c7,stroke:#92400e,color:#78350f
+  classDef db fill:#fce7f3,stroke:#9f1239,color:#9d174d
+
+  Browser["🧑‍💻 Browser"]:::ext
+  Vite["Vite Dev Server<br/>:5173<br/>(static SPA host)"]:::fe
+  React["React SPA<br/>JWT in localStorage"]:::fe
+  Boot["Spring Boot 3.5<br/>:8081"]:::be
+  Sec["Security Filter Chain<br/>JwtAuthFilter"]:::be
+  Ctrl["REST Controllers<br/>auth · categories · expenses"]:::be
+  Svc["Services<br/>business logic"]:::be
+  Repo["Spring Data JPA<br/>Repositories"]:::be
+  H2[("H2 file DB<br/>./data/expense-tracker")]:::db
+
+  Browser -->|"HTTP"| Vite
+  Vite -->|"index.html + bundle"| React
+  React -.->|"fetch CORS<br/>Authorization: Bearer"| Boot
+  Boot --> Sec
+  Sec --> Ctrl
+  Ctrl --> Svc
+  Svc --> Repo
+  Repo --> H2
+        </div>
+
+        <h3>Process boundaries</h3>
+        <ul>
+          <li><strong>Vite (Node)</strong> — serves the React bundle on <code>:5173</code>. In dev only; in prod the bundle is built to <code>frontend/dist/</code> and can be served by any static host.</li>
+          <li><strong>Spring Boot (JVM)</strong> — REST API on <code>:8081</code>. Embedded Tomcat, no external app server.</li>
+          <li><strong>H2 (in-process)</strong> — runs inside the JVM. The DB file lives at <code>./data/expense-tracker.mv.db</code>.</li>
+        </ul>
+
+        <h3>Why this split</h3>
+        <ul>
+          <li><strong>Independent build &amp; deploy.</strong> The FE bundle can ship to a CDN; the BE jar runs anywhere with Java.</li>
+          <li><strong>Clear contract.</strong> Everything between the SPA and the JVM is the JSON API — easy to mock, test, version.</li>
+          <li><strong>Same-origin not required.</strong> CORS handles cross-origin in dev; behind a reverse proxy in prod they can be served from the same origin if desired.</li>
+        </ul>
+      </section>
+
+      <!-- ========== DATA MODEL ========== -->
+      <section id="data-model">
+        <h2>Data Model</h2>
+        <p>Three entities; per-user scoping via a <code>user_id</code> column on both <code>Category</code> and <code>Expense</code>.</p>
+
+        <div class="mermaid">
+erDiagram
+  USER ||--o{ CATEGORY : owns
+  USER ||--o{ EXPENSE : owns
+  CATEGORY ||--o{ EXPENSE : "tags (optional)"
+
+  USER {
+    Long id PK
+    String username UK
+    String email UK
+    String passwordHash
+    Instant createdAt
+  }
+  CATEGORY {
+    Long id PK
+    String name "unique per user"
+    String color "#aabbcc"
+    Long userId FK
+  }
+  EXPENSE {
+    Long id PK
+    BigDecimal amount "precision 12,2"
+    String description "≤255"
+    LocalDate date
+    Long categoryId FK "nullable"
+    Long userId FK
+  }
+        </div>
+
+        <h3>Design notes</h3>
+        <ul>
+          <li><strong>No FK cascading from <code>User</code>.</strong> JPA <code>@OneToMany</code> would have introduced bidirectional baggage; we keep the relationship by ID and enforce ownership in the service layer (<code>findByIdAndUserId</code>).</li>
+          <li><strong>Composite index <code>idx_expense_user_date</code></strong> covers the most common query: "list this user's expenses in a date range, newest first".</li>
+          <li><strong><code>BigDecimal</code> for money</strong> — never <code>double</code>. Precision 12, scale 2 is enough for personal finance.</li>
+          <li><strong>Nullable <code>category_id</code>:</strong> expenses can be uncategorized. The summary buckets them under "Uncategorized".</li>
+          <li><strong>Unique <code>(user_id, name)</code></strong> on category prevents duplicate names per user but doesn't block global names from colliding across users.</li>
+        </ul>
+      </section>
+
+      <!-- ========== LLD ========== -->
+      <section id="lld">
+        <h2>Low-Level Design</h2>
+
+        <h3>Backend package layout</h3>
+        <p>One package per bounded subdomain; each owns its entity, repository, service, controller, and DTOs.</p>
+<pre><code class="language-bash">com.dakshak.expensetracker
+├── ExpenseTrackerApplication.java
+├── auth/
+│   ├── AuthController.java          POST register / login / logout
+│   ├── AuthService.java             register + login orchestration
+│   ├── AppUserDetailsService.java   loads UserPrincipal for Spring Security
+│   ├── JwtService.java              issue / parse JWTs
+│   ├── JwtAuthFilter.java           per-request filter that populates SecurityContext
+│   ├── UserPrincipal.java           authenticated principal record
+│   ├── CurrentUser.java             requireId() helper
+│   └── dto/AuthRequests.java        Register/Login/AuthResponse records
+├── user/
+│   ├── User.java                    JPA entity
+│   └── UserRepository.java
+├── category/
+│   ├── Category.java
+│   ├── CategoryRepository.java
+│   ├── CategoryService.java
+│   ├── CategoryController.java
+│   └── dto/{CategoryDto, CategoryRequest}.java
+├── expense/
+│   ├── Expense.java
+│   ├── ExpenseRepository.java
+│   ├── ExpenseService.java
+│   ├── ExpenseController.java
+│   └── dto/{ExpenseDto, ExpenseRequest, MonthlySummary}.java
+├── common/
+│   ├── ApiError.java                error response shape
+│   ├── NotFoundException.java
+│   ├── BadRequestException.java
+│   └── GlobalExceptionHandler.java  @RestControllerAdvice
+└── config/
+    ├── SecurityConfig.java          filter chain, CORS, AuthenticationManager
+    └── DataSeeder.java              demo user on first run</code></pre>
+
+        <h3>Frontend module layout</h3>
+<pre><code class="language-bash">frontend/src
+├── main.tsx                  BrowserRouter + AuthProvider
+├── App.tsx                   route table
+├── api/client.ts             api() wrapper · ApiError · type defs
+├── auth/
+│   ├── AuthContext.tsx       login / register / logout · persists token
+│   └── ProtectedRoute.tsx    redirects unauthenticated users to /login
+├── components/Nav.tsx        top nav (only shown when logged in)
+└── pages/
+    ├── Login.tsx
+    ├── Register.tsx
+    ├── Dashboard.tsx         month picker · doughnut chart
+    ├── Expenses.tsx          CRUD + filters
+    └── Categories.tsx        CRUD with color picker</code></pre>
+
+        <h3>Key components</h3>
+
+        <h4>JwtAuthFilter (BE)</h4>
+        <p>Once-per-request filter that runs <em>before</em> Spring Security's authentication processing. It extracts the token from <code>Authorization: Bearer …</code> (or the <code>AUTH_TOKEN</code> cookie), parses + verifies it, builds a <code>UserPrincipal</code>, and pushes it into the <code>SecurityContext</code>. If the token is missing or invalid, the request continues as anonymous and Spring Security's normal rules reject protected routes with 401.</p>
+
+        <h4>GlobalExceptionHandler (BE)</h4>
+        <p>Maps <code>NotFoundException</code> → 404, <code>BadRequestException</code> → 400, <code>BadCredentialsException</code> → 401, and Bean Validation failures → 400 with structured <code>fieldErrors</code>. All responses share the <code>ApiError</code> envelope: <code>{ timestamp, status, error, message, fieldErrors }</code>.</p>
+
+        <h4>AuthProvider (FE)</h4>
+        <p>React Context that persists the JWT and the (userId, username) pair in <code>localStorage</code>. Exposes <code>login</code>, <code>register</code>, <code>logout</code>. The <code>api()</code> helper attaches the token to every request automatically and clears it on a 401, so a stale token kicks the user back to <code>/login</code> on the next protected call.</p>
+
+        <h4>ProtectedRoute (FE)</h4>
+        <p>A wrapper route element that renders <code>&lt;Outlet/&gt;</code> if the user is logged in, otherwise <code>&lt;Navigate to="/login"/&gt;</code>. Loads as <code>null</code> for one tick to avoid flashing the login page during initial hydration.</p>
+
+        <h3>Component tree (frontend)</h3>
+        <div class="mermaid">
+graph TD
+  classDef route fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+  classDef ctx fill:#fef3c7,stroke:#92400e,color:#78350f
+  classDef leaf fill:#dcfce7,stroke:#166534,color:#14532d
+
+  Main["main.tsx"]:::ctx
+  BR["BrowserRouter"]:::ctx
+  AP["AuthProvider"]:::ctx
+  App["App"]:::route
+  Nav["Nav (when logged in)"]:::leaf
+  Routes["Routes"]:::route
+  L["/login → Login"]:::leaf
+  R["/register → Register"]:::leaf
+  PR["ProtectedRoute"]:::route
+  D["/dashboard → Dashboard"]:::leaf
+  E["/expenses → Expenses"]:::leaf
+  C["/categories → Categories"]:::leaf
+
+  Main --> BR --> AP --> App
+  App --> Nav
+  App --> Routes
+  Routes --> L
+  Routes --> R
+  Routes --> PR
+  PR --> D
+  PR --> E
+  PR --> C
+        </div>
+      </section>
+
+      <!-- ========== HOW THEY CONNECT ========== -->
+      <section id="how-they-connect">
+        <h2>How Backend and Frontend Connect</h2>
+
+        <h3>Connection model</h3>
+        <ul>
+          <li><strong>Transport:</strong> JSON over HTTP. The FE calls the BE directly via CORS; no Vite proxy.</li>
+          <li><strong>Auth credential:</strong> JSON Web Token (HS512), signed with a 32+ byte secret. TTL 24h.</li>
+          <li><strong>Token transport:</strong> <code>Authorization: Bearer &lt;jwt&gt;</code> header (preferred) <em>or</em> the <code>AUTH_TOKEN</code> HttpOnly cookie (set by the BE on register/login as a fallback).</li>
+          <li><strong>Token storage on the SPA:</strong> <code>localStorage</code>. (Trade-off: simpler than HttpOnly cookies for cross-origin dev; XSS-vulnerable, so production use should pair with strict CSP.)</li>
+          <li><strong>CORS:</strong> Spring's <code>CorsConfigurationSource</code> allows <code>http://localhost:5173</code> by default; override with <code>CORS_ALLOWED_ORIGINS</code>.</li>
+        </ul>
+
+        <h3>Login sequence</h3>
+        <div class="mermaid">
+sequenceDiagram
+  autonumber
+  participant U as User
+  participant FE as React (5173)
+  participant BE as Spring Boot (8081)
+  participant DB as H2
+
+  U->>FE: enter username + password
+  FE->>BE: POST /api/auth/login {username, password}
+  BE->>DB: findByUsername
+  DB-->>BE: User row
+  BE->>BE: BCrypt.matches(password, hash)
+  alt invalid
+    BE-->>FE: 401 ApiError
+    FE-->>U: show error
+  else valid
+    BE->>BE: JwtService.issue(userId, username)
+    BE-->>FE: 200 {token, userId, username}
+    FE->>FE: localStorage.setItem(token, user)
+    FE-->>U: redirect /dashboard
+  end
+        </div>
+
+        <h3>Authenticated request sequence</h3>
+        <div class="mermaid">
+sequenceDiagram
+  autonumber
+  participant FE as React
+  participant Filter as JwtAuthFilter
+  participant Sec as Spring Security
+  participant Ctrl as ExpenseController
+  participant Svc as ExpenseService
+  participant Repo as ExpenseRepository
+  participant DB as H2
+
+  FE->>Filter: GET /api/expenses · Authorization: Bearer <jwt>
+  Filter->>Filter: parse + verify JWT
+  alt token valid
+    Filter->>Sec: SecurityContext.setAuthentication(UserPrincipal)
+    Sec->>Ctrl: dispatch request
+    Ctrl->>Ctrl: CurrentUser.requireId()
+    Ctrl->>Svc: search(userId, from, to, categoryId)
+    Svc->>Repo: search(userId, ...)
+    Repo->>DB: SELECT … WHERE user_id = ?
+    DB-->>Repo: rows
+    Repo-->>Svc: List<Expense>
+    Svc-->>Ctrl: List<ExpenseDto>
+    Ctrl-->>FE: 200 [ ... ]
+  else token missing/invalid
+    Filter-->>FE: 401 (HttpStatusEntryPoint)
+    FE->>FE: tokenStore.clear() · redirect /login
+  end
+        </div>
+
+        <h3>Error envelope</h3>
+        <p>Every non-2xx response shares one shape, so the FE has one path for showing user-friendly errors:</p>
+<pre><code class="language-json">{
+  "timestamp": "2026-04-28T09:09:35Z",
+  "status": 400,
+  "error": "Validation Failed",
+  "message": "Request body has invalid fields",
+  "fieldErrors": {
+    "email": "must be a well-formed email address"
+  }
+}</code></pre>
+      </section>
+
+      <!-- ========== API ========== -->
+      <section id="api">
+        <h2>API Reference</h2>
+        <p>Base URL in dev: <code>http://localhost:8081</code>. All <code>/api/**</code> routes except <code>/api/auth/**</code> require a Bearer token.</p>
+
+        <h3>Auth</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Path</th><th>Body</th><th>Returns</th></tr></thead>
+            <tbody>
+              <tr><td>POST</td><td><code>/api/auth/register</code></td><td><code>{username, email, password}</code></td><td><code>{token, userId, username}</code></td></tr>
+              <tr><td>POST</td><td><code>/api/auth/login</code></td><td><code>{username, password}</code></td><td><code>{token, userId, username}</code></td></tr>
+              <tr><td>POST</td><td><code>/api/auth/logout</code></td><td>—</td><td>204 (clears cookie)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Categories</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Path</th><th>Body</th><th>Returns</th></tr></thead>
+            <tbody>
+              <tr><td>GET</td><td><code>/api/categories</code></td><td>—</td><td><code>[{id, name, color}]</code></td></tr>
+              <tr><td>POST</td><td><code>/api/categories</code></td><td><code>{name, color}</code></td><td>created</td></tr>
+              <tr><td>PUT</td><td><code>/api/categories/{id}</code></td><td><code>{name, color}</code></td><td>updated</td></tr>
+              <tr><td>DELETE</td><td><code>/api/categories/{id}</code></td><td>—</td><td>204</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Expenses</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Path</th><th>Query / Body</th><th>Returns</th></tr></thead>
+            <tbody>
+              <tr><td>GET</td><td><code>/api/expenses</code></td><td>?from=YYYY-MM-DD&amp;to=YYYY-MM-DD&amp;categoryId=…</td><td><code>[{id, amount, description, date, categoryId, categoryName}]</code></td></tr>
+              <tr><td>POST</td><td><code>/api/expenses</code></td><td><code>{amount, description, date, categoryId}</code></td><td>created</td></tr>
+              <tr><td>PUT</td><td><code>/api/expenses/{id}</code></td><td><code>{amount, description, date, categoryId}</code></td><td>updated</td></tr>
+              <tr><td>DELETE</td><td><code>/api/expenses/{id}</code></td><td>—</td><td>204</td></tr>
+              <tr><td>GET</td><td><code>/api/expenses/summary</code></td><td>?month=YYYY-MM</td><td><code>{month, total, byCategory: [...]}</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Sample request</h3>
+<pre><code class="language-bash">curl -X POST http://localhost:8081/api/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"demo","password":"demo1234"}'</code></pre>
+      </section>
+
+      <!-- ========== DESIGN SYSTEM ========== -->
+      <section id="design-system">
+        <h2>Design System</h2>
+
+        <h3>Color palette</h3>
+        <p>Bootstrap 5 default theme + the seeded category colors:</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-4">
+          <div class="p-3 rounded-md bg-white border border-slate-200"><span class="swatch" style="background:#0d6efd"></span><strong>Primary</strong> <code>#0d6efd</code></div>
+          <div class="p-3 rounded-md bg-white border border-slate-200"><span class="swatch" style="background:#212529"></span><strong>Dark / Nav</strong> <code>#212529</code></div>
+          <div class="p-3 rounded-md bg-white border border-slate-200"><span class="swatch" style="background:#dc3545"></span><strong>Danger</strong> <code>#dc3545</code></div>
+          <div class="p-3 rounded-md bg-white border border-slate-200"><span class="swatch" style="background:#198754"></span><strong>Success</strong> <code>#198754</code></div>
+          <div class="p-3 rounded-md bg-white border border-slate-200"><span class="swatch" style="background:#ef4444"></span>Food <code>#ef4444</code></div>
+          <div class="p-3 rounded-md bg-white border border-slate-200"><span class="swatch" style="background:#3b82f6"></span>Transport <code>#3b82f6</code></div>
+          <div class="p-3 rounded-md bg-white border border-slate-200"><span class="swatch" style="background:#a855f7"></span>Entertainment <code>#a855f7</code></div>
+          <div class="p-3 rounded-md bg-white border border-slate-200"><span class="swatch" style="background:#f59e0b"></span>Bills <code>#f59e0b</code></div>
+        </div>
+
+        <h3>Typography &amp; layout</h3>
+        <ul>
+          <li><strong>Font:</strong> Bootstrap's system stack (<code>system-ui, -apple-system, "Segoe UI", Roboto, …</code>).</li>
+          <li><strong>Container:</strong> Bootstrap <code>.container</code> with <code>.py-4</code> on the main content area.</li>
+          <li><strong>Cards:</strong> <code>.card.shadow-sm</code> for grouping form + table panels.</li>
+          <li><strong>Tables:</strong> <code>.table.align-middle</code> with right-aligned amounts and per-row action buttons.</li>
+          <li><strong>Forms:</strong> stacked Bootstrap forms with HTML5 validation as the first line of defense; server-side Bean Validation as the source of truth.</li>
+        </ul>
+
+        <h3>Component conventions</h3>
+        <ul>
+          <li><strong>One file per page</strong> under <code>frontend/src/pages/</code>. Pages own their own state.</li>
+          <li><strong><code>api()</code> first.</strong> All network calls go through the wrapper — no scattered <code>fetch</code> calls. Errors are <code>ApiError</code> instances with a structured <code>fieldErrors</code> map.</li>
+          <li><strong>Forms reset via <code>reset()</code> after save</strong> and reset <code>editingId</code> back to <code>null</code> so the form goes back to "new" mode.</li>
+          <li><strong>Confirm-before-destroy</strong> on delete with <code>window.confirm</code>. Adequate for a dev/personal tool.</li>
+        </ul>
+      </section>
+
+      <!-- ========== HOW TO RUN ========== -->
+      <section id="run">
+        <h2>How to Run</h2>
+
+        <h3>Prerequisites</h3>
+        <ul>
+          <li>JDK 17+ (<code>brew install openjdk@17</code> on macOS)</li>
+          <li>Node 18+ and npm</li>
+        </ul>
+
+        <h3>One-time setup</h3>
+<pre><code class="language-bash">npm install   # installs root deps + frontend deps (via postinstall)</code></pre>
+
+        <h3>Start both BE and FE</h3>
+<pre><code class="language-bash">npm run dev</code></pre>
+        <p>This boots the Spring Boot API on <code>:8081</code> and the Vite dev server on <code>:5173</code>, with prefixed <code>[BE]</code> / <code>[FE]</code> logs. Open <a href="http://localhost:5173" target="_blank">http://localhost:5173</a>.</p>
+
+        <h3>Stop them</h3>
+        <ul>
+          <li><strong>Ctrl+C</strong> in the running terminal — <code>concurrently --kill-others</code> + <code>exec</code> in each script ensures the JVM and Vite are direct children of npm, so the signal propagates.</li>
+          <li><strong><code>npm run stop</code></strong> — fallback. SIGTERMs anything bound to <code>:8081</code>/<code>:5173</code>, force-kills after 2s if needed, sweeps for stray <code>ExpenseTrackerApplication</code> / <code>vite</code> processes.</li>
+        </ul>
+
+        <h3>Other scripts</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>npm run dev:backend</code></td><td>BE only (<code>./mvnw spring-boot:run</code>)</td></tr>
+              <tr><td><code>npm run dev:frontend</code></td><td>Vite only</td></tr>
+              <tr><td><code>npm run build</code></td><td>frontend → <code>frontend/dist/</code>, backend → <code>target/*.jar</code></td></tr>
+              <tr><td><code>npm test</code></td><td>Maven test suite</td></tr>
+              <tr><td><code>npm run stop</code></td><td>Stop everything bound to dev ports</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Configuration</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Property</th><th>Env var</th><th>Default</th></tr></thead>
+            <tbody>
+              <tr><td><code>server.port</code></td><td><code>SERVER_PORT</code></td><td>8081</td></tr>
+              <tr><td><code>app.jwt.secret</code></td><td><code>JWT_SECRET</code></td><td>dev placeholder (≥32 bytes)</td></tr>
+              <tr><td><code>app.jwt.expiration-ms</code></td><td>—</td><td>86,400,000 (24h)</td></tr>
+              <tr><td><code>app.cors.allowed-origins</code></td><td><code>CORS_ALLOWED_ORIGINS</code></td><td><code>http://localhost:5173</code></td></tr>
+              <tr><td><code>spring.datasource.url</code></td><td>—</td><td>H2 file at <code>./data/expense-tracker</code></td></tr>
+              <tr><td>FE base URL</td><td><code>VITE_API_BASE_URL</code></td><td><code>http://localhost:8081</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== LOGIN ========== -->
+      <section id="login">
+        <h2>Login &amp; Demo</h2>
+
+        <h3>Demo account (auto-seeded)</h3>
+        <p>On first boot (when the DB is empty) <code>DataSeeder</code> creates a demo user with sample data so the dashboard isn't empty:</p>
+        <div class="callout tip">
+          <strong>Username:</strong> <code>demo</code><br/>
+          <strong>Password:</strong> <code>demo1234</code><br/>
+          Comes with 4 categories (Food, Transport, Entertainment, Bills) and 7 expenses in the current month.
+        </div>
+
+        <h3>Register a new account</h3>
+        <ol>
+          <li>Open <a href="http://localhost:5173" target="_blank">http://localhost:5173</a></li>
+          <li>Click <strong>Create one</strong> on the login page</li>
+          <li>Username 3–60 chars, valid email, password 8–100 chars</li>
+          <li>You're auto-logged in on success and redirected to <code>/dashboard</code></li>
+        </ol>
+
+        <h3>Reset the database</h3>
+        <p>Stop the server, then:</p>
+<pre><code class="language-bash">rm -rf data/</code></pre>
+        <p>Next start will re-seed the demo account.</p>
+
+        <h3>H2 console (dev only)</h3>
+        <p>Inspect the DB at <a href="http://localhost:8081/h2-console" target="_blank">http://localhost:8081/h2-console</a>:</p>
+        <ul>
+          <li><strong>JDBC URL:</strong> <code>jdbc:h2:file:./data/expense-tracker</code></li>
+          <li><strong>User:</strong> <code>sa</code> &nbsp; <strong>Password:</strong> <em>(empty)</em></li>
+        </ul>
+      </section>
+
+      <!-- ========== TESTING ========== -->
+      <section id="testing">
+        <h2>Testing</h2>
+        <p>Run the JVM test suite:</p>
+<pre><code class="language-bash">npm test
+# or: ./mvnw test</code></pre>
+        <p>What's covered:</p>
+        <ul>
+          <li><code>AuthServiceTest</code> — register issues a token, duplicate username is rejected, login succeeds with correct password and fails with wrong password.</li>
+          <li><code>ExpenseServiceTest</code> — create + list, ownership scoping (other users' expenses are invisible), delete authorization, monthly summary aggregation.</li>
+          <li><code>ExpenseTrackerApplicationTests</code> — full Spring context load smoke test.</li>
+        </ul>
+
+        <h3>Test isolation</h3>
+        <p>Each test class uses a separate in-memory H2 schema (<code>jdbc:h2:mem:authtest</code> / <code>:expensetest</code>) so they don't share state with the dev DB or each other. <code>@Transactional</code> rolls back per-test changes.</p>
+      </section>
+
+      <!-- ========== DEPLOY ========== -->
+      <section id="deploy">
+        <h2>Deployment</h2>
+        <p>Two reasonable shapes:</p>
+
+        <h3>1. Single jar, FE bundled into BE</h3>
+        <p>Build the React app, copy <code>dist/</code> into the Spring Boot static resources, package one fat jar:</p>
+<pre><code class="language-bash">cd frontend && npm run build
+cp -r dist/* ../src/main/resources/static/
+cd .. && ./mvnw -DskipTests package
+java -jar target/expense-tracker-0.0.1-SNAPSHOT.jar</code></pre>
+        <p>Spring Boot serves <code>index.html</code> at <code>/</code>. <em>Tip:</em> add a SPA fallback controller so deep links like <code>/dashboard</code> still resolve to <code>index.html</code> when refreshed.</p>
+
+        <h3>2. Decoupled (CDN + jar)</h3>
+        <ul>
+          <li>Build the FE: <code>cd frontend &amp;&amp; npm run build</code> → upload <code>dist/</code> to S3 / Netlify / Vercel.</li>
+          <li>Build the BE: <code>./mvnw -DskipTests package</code> → run on Fly.io / Render / your own box.</li>
+          <li>Set <code>CORS_ALLOWED_ORIGINS</code> on the BE to your FE origin.</li>
+          <li>Set <code>VITE_API_BASE_URL</code> at FE build time to the BE URL.</li>
+        </ul>
+
+        <h3>Production checklist</h3>
+        <div class="callout warn">
+          <ul style="margin:0">
+            <li>Set <code>JWT_SECRET</code> to a real 32+ byte random secret (e.g. <code>openssl rand -base64 48</code>).</li>
+            <li>Swap H2 → Postgres: change <code>spring.datasource.url</code>, <code>spring.datasource.driver-class-name</code>, add the Postgres JDBC dep, set <code>spring.jpa.hibernate.ddl-auto=validate</code>, run migrations (Flyway/Liquibase).</li>
+            <li>Disable the H2 console (<code>spring.h2.console.enabled=false</code>).</li>
+            <li>Lock <code>CORS_ALLOWED_ORIGINS</code> to your real origin.</li>
+            <li>Move the JWT to an HttpOnly cookie if you want to defend against XSS-stolen tokens.</li>
+            <li>Front the BE with HTTPS (reverse proxy: Nginx, Caddy, Cloudflare).</li>
+          </ul>
+        </div>
+
+        <h3>Deployment topology (decoupled)</h3>
+        <div class="mermaid">
+graph LR
+  classDef edge fill:#dbeafe,stroke:#1d4ed8
+  classDef cdn fill:#dcfce7,stroke:#166534
+  classDef api fill:#fef3c7,stroke:#92400e
+  classDef db fill:#fce7f3,stroke:#9f1239
+
+  User["🌐 User"]:::edge
+  CDN["CDN / Static Host<br/>(S3 + CloudFront, Netlify…)"]:::cdn
+  LB["HTTPS Reverse Proxy"]:::edge
+  API["Spring Boot jar<br/>(Fly / Render / VM)"]:::api
+  PG[("Postgres")]:::db
+
+  User -->|"app.example.com"| CDN
+  User -.->|"api.example.com<br/>fetch + Bearer"| LB
+  LB --> API
+  API --> PG
+        </div>
+      </section>
+
+      <!-- ========== TROUBLESHOOTING ========== -->
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+
+        <h3><code>Port 8080/8081 was already in use</code></h3>
+        <p>Another process owns the port (often a stale JVM from a previous run that didn't terminate cleanly). Run <code>npm run stop</code> to clear it, or <code>lsof -ti :8081 -sTCP:LISTEN | xargs kill</code>. Set <code>SERVER_PORT=9000 npm run dev</code> to use a different port — and update <code>VITE_API_BASE_URL</code> to match.</p>
+
+        <h3><code>java -version</code> shows the macOS stub</h3>
+        <p><code>/usr/bin/java</code> is a stub on macOS that prompts to install Java even when <code>brew</code> has it. The npm scripts default <code>JAVA_HOME</code> to <code>/opt/homebrew/opt/openjdk@17</code>. To run <code>java</code>/<code>./mvnw</code> outside npm, add to your shell init:</p>
+<pre><code class="language-bash">export JAVA_HOME=/opt/homebrew/opt/openjdk@17
+export PATH="$JAVA_HOME/bin:$PATH"</code></pre>
+
+        <h3><code>app.jwt.secret must be at least 32 bytes</code></h3>
+        <p>HS512 requires a 32+ byte key. Generate one and set <code>JWT_SECRET</code>:</p>
+<pre><code class="language-bash">openssl rand -base64 48</code></pre>
+
+        <h3>Login returns 500 from the dev frontend</h3>
+        <p>Vite's proxy on macOS + Node 25 has an <code>ECONNREFUSED</code> bug. The FE is configured to call the BE directly via CORS instead of going through the proxy — verify <code>frontend/vite.config.ts</code> has no <code>proxy</code> block, and <code>frontend/src/api/client.ts</code> uses <code>API_BASE_URL</code>.</p>
+
+        <h3>Lost the demo account</h3>
+        <p>Stop the server, <code>rm -rf data/</code>, restart. The seeder only runs when the DB has zero users.</p>
+      </section>
+
+      <!-- ========== ROADMAP ========== -->
+      <section id="roadmap">
+        <h2>Roadmap</h2>
+        <ul>
+          <li>Refresh tokens with rotation; move JWT to HttpOnly cookie.</li>
+          <li>Budget per category (monthly cap) + visual progress bar on the dashboard.</li>
+          <li>CSV import / export of expenses.</li>
+          <li>Recurring expenses (rent, subscriptions).</li>
+          <li>Postgres migration with Flyway; multi-tenant isolation tests.</li>
+          <li>Dockerfile + GitHub Actions CI (build, test, image push).</li>
+          <li>Pagination + cursor on <code>GET /api/expenses</code>.</li>
+        </ul>
+      </section>
+
+      <footer class="mt-16 pt-6 border-t border-slate-200 text-sm text-slate-500">
+        Built with Spring Boot 3.5 · React 18 · TypeScript · H2 · JWT.
+        Documentation rendered with Tailwind, Mermaid, and Prism.
+      </footer>
+
+    </article>
+  </main>
+
+</div>
+
+<!-- Mermaid -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    themeVariables: {
+      fontFamily: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto',
+      fontSize: '14px'
+    },
+    sequence: { actorMargin: 60, messageMargin: 35, mirrorActors: false },
+    er: { useMaxWidth: true }
+  });
+</script>
+
+<!-- Prism -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+
+<!-- Active section highlight -->
+<script>
+  (function() {
+    const links = document.querySelectorAll('nav.sidebar a[href^="#"]');
+    const sections = Array.from(links)
+      .map(a => document.getElementById(a.getAttribute('href').slice(1)))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.remove('active'));
+          const link = document.querySelector(`nav.sidebar a[href="#${entry.target.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+  })();
+</script>
+
+</body>
+</html>

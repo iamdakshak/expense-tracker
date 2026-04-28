@@ -1,0 +1,22 @@
+{
+  "name": "expense-tracker",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Spring Boot + React expense tracker — root scripts to run BE + FE together",
+  "scripts": {
+    "postinstall": "cd frontend && npm install",
+    "dev:backend": "JAVA_HOME=\"${JAVA_HOME:-/opt/homebrew/opt/openjdk@17}\" exec ./mvnw -q spring-boot:run",
+    "dev:frontend": "cd frontend && exec npm run dev",
+    "dev": "concurrently --names BE,FE --prefix-colors blue,green --kill-others --kill-signal SIGTERM \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "stop": "bash scripts/stop.sh",
+    "docs": "cd docs && python3 -m http.server 8765",
+    "docs:docx": "python3 scripts/build_docx.py",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "JAVA_HOME=\"${JAVA_HOME:-/opt/homebrew/opt/openjdk@17}\" ./mvnw -q -DskipTests package",
+    "build": "npm run build:frontend && npm run build:backend",
+    "test": "JAVA_HOME=\"${JAVA_HOME:-/opt/homebrew/opt/openjdk@17}\" ./mvnw test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
